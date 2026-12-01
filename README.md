@@ -97,8 +97,6 @@ notepad .env
 
 Add your Gemini API key to the `GEMINI_API_KEY` setting and save the file.
 
-**Security:** Never commit `.env` or publish your API key.
-
 ### 5. Run an assessment
 
 ```powershell
@@ -159,6 +157,3 @@ Automated test suite: **12 tests passed**.
 - Improved report visualizations.
 - Expanded policy configuration and audit logging.
 
-## Project disclaimer
-
-CritiGuard AI is a hackathon prototype intended to demonstrate automation feasibility assessment and responsible AI design. It is not a production safety certification system.
