@@ -222,48 +222,6 @@ critiguard-ai/
 ├── .gitignore
 └── README.md
 ```
-
-## Understanding the assessment results
-
-CritiGuard AI combines Gemini-generated assessments with deterministic Python policies.
-
-- **E-commerce:** Uses a medium-criticality assessment policy and human approval for sensitive operations.
-- **Medical automation:** Uses a high-criticality policy and requires qualified clinician review. It is intended for feasibility and safety assessment, not autonomous diagnosis, prescribing, triage or treatment decisions.
-- **AI vs Quantum Computing:** Compares the technologies across different criticality levels and considers their suitability for different tasks.
-
-Generated results are AI-assisted assessments. Review them before using them to make operational decisions.
-
-## Troubleshooting
-
-**Problem: `GEMINI_API_KEY is missing`**
-
-Check that you created the `.env` file and entered your API key correctly.
-
-**Problem: Gemini returns a 429 error**
-
-You may have reached an API rate limit. Wait a little and try again.
-
-**Problem: Gemini returns a 503 error**
-
-The service may be temporarily unavailable. Wait and retry the assessment.
-
-**Problem: Python cannot find a package**
-
-Make sure your virtual environment is activated and run:
-
-```powershell
-python -m pip install -r requirements.txt
-```
-
-**Problem: PowerShell cannot activate the virtual environment**
-
-Run:
-
-```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-.\.venv\Scripts\Activate.ps1
-```
-
 ## Current project validation
 
 - Three assessment workflows were successfully run during development.
