@@ -11,13 +11,13 @@ logger = logging.getLogger(__name__)
 
 
 def _friendly_api_error(exc: Exception) -> str | None:
-    """Convert temporary Gemini API failures into actionable messages."""
+    """Convert known temporary Gemini failures into safe messages."""
     error_text = str(exc).lower()
 
     if "503" in error_text or "unavailable" in error_text:
         return (
             "Gemini is temporarily experiencing high demand (HTTP 503). "
-            "Wait a minute or two and try again. No report was generated."
+            "Wait a minute or two and try again."
         )
 
     if "429" in error_text or "resource_exhausted" in error_text:
@@ -71,22 +71,25 @@ class WorkflowManager(ABC):
 
             if friendly_message:
                 logger.warning(
-                    "Workflow '%s' could not complete: %s",
+                    "Workflow '%s' failed due to a temporary service issue.",
                     self.task_key,
-                    friendly_message,
                 )
                 raise LLMExecutionError(
                     f"{self.task_key.title()} assessment failed: "
                     f"{friendly_message}"
                 ) from exc
 
+            # Do not log raw exception messages: third-party errors may
+            # contain request details, credentials, or other sensitive data.
             logger.error(
-                "Workflow '%s' failed: %s",
+                "Workflow '%s' failed. Exception type: %s",
                 self.task_key,
-                exc,
+                type(exc).__name__,
             )
+
             raise LLMExecutionError(
-                f"The {self.task_key} assessment could not be completed: {exc}"
+                f"The {self.task_key} assessment could not be completed "
+                "because of an unexpected error. Please try again."
             ) from exc
 
     @abstractmethod
