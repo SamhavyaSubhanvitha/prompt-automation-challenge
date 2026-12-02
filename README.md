@@ -1,234 +1,272 @@
 # CritiGuard AI
 
-**An AI-powered automation feasibility and risk assessment prototype built with Python, LangChain and Google Gemini.**
+**AI-powered automation assessment using Python, LangChain and Google Gemini.**
 
-CritiGuard AI evaluates whether automation is appropriate for tasks with different levels of criticality. It combines Gemini-generated structured assessments with deterministic Python risk policies to identify risks, safeguards and human-approval requirements.
+CritiGuard AI helps you explore whether a task is suitable for automation. It evaluates possible benefits, risks, limitations and safeguards through three assessment workflows.
 
-## Project objectives
+## What can you do with CritiGuard AI?
 
-CritiGuard AI demonstrates three assessment workflows:
+1. **E-commerce assessment:** Explore automation opportunities for online shopping tasks, such as product recommendations, order tracking and returns.
+2. **Medical automation assessment:** Explore the feasibility and risks of medical automation, with qualified clinician review required for any clinical use.
+3. **AI vs Quantum Computing comparison:** Compare classical AI and quantum computing for low-, medium- and high-criticality tasks.
 
-1. **E-commerce automation - Medium criticality:** Evaluates automation opportunities, benefits, limitations, risks and safeguards.
-2. **Medical automation - High criticality:** Evaluates feasibility and safety while requiring qualified human oversight for clinical use.
-3. **AI vs Quantum Computing:** Compares classical AI and quantum computing across low-, medium- and high-criticality tasks.
-
-## Key features
+## Features
 
 - Three independent assessment workflows.
-- LangChain Expression Language (LCEL) pipelines.
-- Google Gemini API integration through `ChatGoogleGenerativeAI`.
-- Pydantic-based structured output validation.
+- Google Gemini integration using LangChain.
+- Structured output validation with Pydantic.
 - Input validation and basic prompt-injection screening.
-- Deterministic Python risk-policy enforcement.
-- Human-approval requirements for sensitive decisions.
-- Friendly handling of API errors, including rate limits, service unavailability and timeouts.
-- Reduced exposure of sensitive exception details in application logs and user-facing errors.
+- Python-based risk policies.
+- Human-approval requirements for sensitive operations.
+- API error handling for rate limits, timeouts and service interruptions.
 - Markdown and JSON report generation.
 - Automated tests using mocked model responses.
-- Workflow execution and repeated-run performance checks.
 
-## Technology stack
+## Technology used
 
 - Python
 - LangChain
-- langchain-google-genai
 - Google Gemini API
+- `langchain-google-genai`
 - Pydantic
 - pytest
 - python-dotenv
 
-## Project structure
+## 1. Download the project
 
-```text
-critiguard-ai/
-|-- engine/
-|   |-- __init__.py
-|   |-- data_contracts.py
-|   |-- input_guard.py
-|   |-- gemini_gateway.py
-|   |-- failure_handlers.py
-|   |-- risk_policy.py
-|   |-- workflow_manager.py
-|-- workflows/
-|   |-- __init__.py
-|   |-- commerce_flow.py
-|   |-- clinical_flow.py
-|   |-- quantum_analysis_flow.py
-|-- reporting/
-|   |-- __init__.py
-|   |-- report_builder.py
-|   |-- report_archive.py
-|-- quality_checks/
-|   |-- __init__.py
-|   |-- test_contracts.py
-|   |-- test_input_guard.py
-|   |-- test_policy.py
-|   |-- test_reporting.py
-|   |-- test_workflows.py
-|   |-- test_speed.py
-|   |-- test_gemini_gateway.py
-|   |-- test_critical_workflows.py
-|   |-- test_error_handling.py
-|-- artifacts/
-|-- run_critiguard.py
-|-- requirements.txt
-|-- .env.example
-|-- .gitignore
-|-- README.md
-```
-
-## Setup - Windows PowerShell
-
-### 1. Clone the repository
+Open PowerShell and run:
 
 ```powershell
 git clone https://github.com/SamhavyaSubhanvitha/prompt-automation-challenge.git
 cd prompt-automation-challenge
 ```
 
-### 2. Create and activate a virtual environment
+## 2. Set up Python
+
+Create a virtual environment:
 
 ```powershell
 py -m venv .venv
+```
+
+Activate it:
+
+```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-If PowerShell blocks activation for the current session:
+If PowerShell blocks activation, run:
 
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 3. Install dependencies
+## 3. Install the required packages
+
+Run:
 
 ```powershell
 python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-### 4. Configure the Gemini API key
+Wait for the installation to finish before continuing.
+
+## 4. Configure your Gemini API key
+
+CritiGuard AI uses Google Gemini to generate assessment results.
+
+First, create your environment configuration file:
 
 ```powershell
 Copy-Item .env.example .env
+```
+
+Open it:
+
+```powershell
 notepad .env
 ```
 
-Add your Gemini API key to the `GEMINI_API_KEY` setting and save the file.
+Add your Gemini API key to the `GEMINI_API_KEY` setting. You can also configure the model using `GEMINI_MODEL` if that setting is included in your environment file.
 
-The optional `GEMINI_MODEL` setting controls which Gemini model is used.
+Save the file and close Notepad.
 
-**Security:** Never commit `.env`, publish your API key, or include credentials in screenshots or demonstration videos.
+**Important:** Keep your API key private. Do not share your `.env` file or upload it to GitHub.
 
-### 5. Run an assessment
+## 5. Run CritiGuard AI
 
-Run individual workflows:
+You can run each assessment separately.
+
+**E-commerce assessment**
 
 ```powershell
 python run_critiguard.py --task commerce
+```
+
+**Medical automation assessment**
+
+```powershell
 python run_critiguard.py --task clinical
+```
+
+**AI vs Quantum Computing comparison**
+
+```powershell
 python run_critiguard.py --task quantum
 ```
 
-Run all three workflows:
+**Run all three assessments**
 
 ```powershell
 python run_critiguard.py --task all
 ```
 
-You can also supply a custom scenario:
+You can also provide your own scenario. For example:
 
 ```powershell
 python run_critiguard.py --task commerce --query "Assess automation of product recommendations, order tracking and returns."
 ```
 
-### 6. Run automated tests
+## 6. View your reports
+
+After a successful assessment, generated reports are saved in the `artifacts/` folder.
+
+Each assessment produces:
+
+- **Markdown (`.md`):** A readable assessment report.
+- **JSON (`.json`):** Structured assessment data.
+
+You can open Markdown reports using VS Code or Notepad.
+
+## 7. Run the automated tests
+
+To check that the project is working correctly, run:
 
 ```powershell
 python -m pytest -q
 ```
 
-The current development test suite has **25 passing tests**.
+The current test suite contains **25 tests**.
 
-The tests use mocked model responses and injected LangChain runnable chains where appropriate. They do not require live Gemini API requests.
+The tests cover:
 
-## Gemini integration and error handling
+- Input validation.
+- Structured data validation.
+- Risk-policy enforcement.
+- Workflow execution.
+- Gemini gateway configuration.
+- Error handling.
+- Report generation.
+- Repeated workflow execution performance.
 
-The Gemini gateway is implemented in `engine/gemini_gateway.py`.
+The tests use mocked model responses where appropriate, so they do not require live Gemini API calls.
 
-It:
+## How the Gemini integration works
 
-- Reads the API key and model configuration from environment variables.
-- Creates a LangChain `ChatGoogleGenerativeAI` client.
-- Configures a request timeout and retry allowance.
-- Supplies the model to workflow chains that invoke the actual API.
+The Gemini connection is configured in `engine/gemini_gateway.py`.
 
-The workflow manager handles common service failures, including HTTP 503, HTTP 429, HTTP 504 and timeouts. Unexpected errors are reported using safer user-facing messages without logging raw exception details.
+The application:
 
-## Risk policies
+1. Reads the Gemini API key and model configuration from environment variables.
+2. Creates a LangChain `ChatGoogleGenerativeAI` client.
+3. Connects the model to the assessment workflows.
+4. Validates structured model responses.
+5. Applies Python-based risk policies.
+6. Generates Markdown and JSON reports.
 
-CritiGuard AI applies deterministic policy metadata after structured model output is validated.
+The application also handles common API problems, including rate limits, service unavailability and request timeouts.
 
-- **Clinical:** High criticality, high risk band and mandatory qualified clinician review.
-- **Commerce:** Medium criticality with human approval for sensitive operations.
-- **Quantum:** Experimental technology assessment with human oversight and evidence-based technology selection.
+## Project structure
 
-These policies are application-level safeguards, not proof that a system is safe for production use.
+```text
+critiguard-ai/
+│
+├── engine/
+│   ├── __init__.py
+│   ├── data_contracts.py
+│   ├── input_guard.py
+│   ├── gemini_gateway.py
+│   ├── failure_handlers.py
+│   ├── risk_policy.py
+│   └── workflow_manager.py
+│
+├── workflows/
+│   ├── __init__.py
+│   ├── commerce_flow.py
+│   ├── clinical_flow.py
+│   └── quantum_analysis_flow.py
+│
+├── reporting/
+│   ├── __init__.py
+│   ├── report_builder.py
+│   └── report_archive.py
+│
+├── quality_checks/
+│   ├── __init__.py
+│   ├── test_contracts.py
+│   ├── test_input_guard.py
+│   ├── test_policy.py
+│   ├── test_reporting.py
+│   ├── test_workflows.py
+│   ├── test_speed.py
+│   ├── test_gemini_gateway.py
+│   ├── test_critical_workflows.py
+│   └── test_error_handling.py
+│
+├── artifacts/
+├── run_critiguard.py
+├── requirements.txt
+├── .env.example
+├── .gitignore
+└── README.md
+```
 
-## Reports
+## Understanding the assessment results
 
-Generated assessments are saved in the `artifacts/` directory in two formats:
+CritiGuard AI combines Gemini-generated assessments with deterministic Python policies.
 
-- Markdown (`.md`) for readable reports.
-- JSON (`.json`) for structured data and further processing.
+- **E-commerce:** Uses a medium-criticality assessment policy and human approval for sensitive operations.
+- **Medical automation:** Uses a high-criticality policy and requires qualified clinician review. It is intended for feasibility and safety assessment, not autonomous diagnosis, prescribing, triage or treatment decisions.
+- **AI vs Quantum Computing:** Compares the technologies across different criticality levels and considers their suitability for different tasks.
 
-Generated report files are excluded from Git by default.
+Generated results are AI-assisted assessments. Review them before using them to make operational decisions.
 
-## Testing and performance validation
+## Troubleshooting
 
-The automated suite covers:
+**Problem: `GEMINI_API_KEY is missing`**
 
-- Pydantic data-contract validation.
-- Input validation and basic prompt-injection screening.
-- Deterministic risk-policy enforcement.
-- Commerce workflow execution.
-- Clinical and quantum workflow execution.
-- Markdown reporting.
-- Gemini gateway configuration and missing settings.
-- Invalid model output and API error handling.
-- Protection against exposing sensitive exception details.
-- Repeated mocked workflow execution performance.
+Check that you created the `.env` file and entered your API key correctly.
 
-**Performance limitation:** The performance tests measure local workflow overhead using mocked responses. They do not measure live Gemini API latency, network performance or production throughput.
+**Problem: Gemini returns a 429 error**
 
-## Safety, limitations and responsible use
+You may have reached an API rate limit. Wait a little and try again.
 
-- The clinical workflow is an informational feasibility and safety assessment, not a medical device or clinically validated system.
-- It must not autonomously diagnose, prescribe, triage or make treatment decisions.
-- Qualified clinicians must review any output before possible clinical use.
-- Emergency symptoms must be escalated through established emergency pathways.
-- Do not enter patient identifiers, personal medical records, credentials or other sensitive information.
-- Input screening is a basic defence, not a complete security boundary.
-- Generated reports are drafts and require human review.
-- The deterministic risk policy adds application-level guardrails but does not certify the safety of an automated system.
-- Model-generated assessments may contain inaccurate or incomplete information.
+**Problem: Gemini returns a 503 error**
 
-## Current validation
+The service may be temporarily unavailable. Wait and retry the assessment.
 
-- Three assessment workflows successfully generated Markdown and JSON reports during development.
+**Problem: Python cannot find a package**
+
+Make sure your virtual environment is activated and run:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+**Problem: PowerShell cannot activate the virtual environment**
+
+Run:
+
+```powershell
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\.venv\Scripts\Activate.ps1
+```
+
+## Current project validation
+
+- Three assessment workflows were successfully run during development.
+- Markdown and JSON reports were generated.
 - Automated test suite: **25 tests passed**.
-- Gemini gateway configuration and error-handling tests use mocked clients.
-- Workflow tests use injected runnable chains to avoid unnecessary external API calls.
-
-## Future improvements
-
-- Live Gemini integration testing in a controlled environment.
-- More comprehensive retry and API failure management.
-- Expanded input-security and prompt-injection testing.
-- Real API latency measurements and benchmarking.
-- Improved report visualizations.
-- Expanded policy configuration and audit logging.
-
-## Project disclaimer
-
-CritiGuard AI is an independently developed hackathon prototype intended to demonstrate automation feasibility assessment and responsible AI design. It is not a production safety certification system or a substitute for qualified professional judgment.
+- Workflow tests use mocked responses to measure local execution overhead, not live Gemini API response time.
