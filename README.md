@@ -148,7 +148,7 @@ To check that the project is working correctly, run:
 python -m pytest -q
 ```
 
-The current test suite contains **25 tests**.
+The current test suite contains **31 tests**.
 
 The tests cover:
 
@@ -226,5 +226,5 @@ critiguard-ai/
 
 - Three assessment workflows were successfully run during development.
 - Markdown and JSON reports were generated.
-- Automated test suite: **25 tests passed**.
+- Automated test suite: **31 tests passed**.
 - Workflow tests use mocked responses to measure local execution overhead, not live Gemini API response time.
