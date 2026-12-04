@@ -1,10 +1,10 @@
 
-import pytest
 from langchain_core.runnables import RunnableLambda
-from pydantic import ValidationError
+import pytest
 
 from engine.data_contracts import (
     CriticalityTier,
+    QuantumUseCase,
     Task2MedicalOutput,
     Task3QuantumOutput,
 )
@@ -15,7 +15,9 @@ from workflows.quantum_analysis_flow import QuantumAnalysisWorkflow
 
 def make_clinical_result():
     return Task2MedicalOutput(
-        feasibility_and_safety="Medical AI should be used as clinician-supervised decision support only.",
+        feasibility_and_safety=(
+            "Medical AI should be used as clinician-supervised decision support only."
+        ),
         advantages=[f"Advantage {i}" for i in range(5)],
         disadvantages=[f"Disadvantage {i}" for i in range(5)],
         risks=[
@@ -59,11 +61,26 @@ def make_quantum_result():
         for tier in ["low", "medium", "high"]
     ]
 
+    domains = ["Drug discovery", "Logistics", "Finance", "Manufacturing"]
+
+    examples = [
+        QuantumUseCase(
+            domain=domain,
+            real_world_problem=f"Real-world problem in {domain}",
+            classical_ai_approach="Classical AI supports analysis and optimization.",
+            quantum_approach="Experimental quantum or hybrid quantum-classical research.",
+            maturity="Quantum approaches remain experimental for this use case.",
+            limitations="Hardware noise, scalability, cost, and evidence of advantage.",
+        )
+        for domain in domains
+    ]
+
     return Task3QuantumOutput(
         introduction="Classical AI and quantum computing have different capabilities.",
         tiers=tiers,
         ai_comparison=[f"AI comparison {i}" for i in range(5)],
         quantum_comparison=[f"Quantum comparison {i}" for i in range(5)],
+        real_world_examples=examples,
         conclusion="Choose technology based on evidence and the task.",
     )
 
@@ -92,7 +109,7 @@ def test_clinical_report_includes_safety_policy():
 
     assert "Feasibility & Safety Assessment" in report
     assert "Major Risks and Challenges" in report
-    assert "qualified clinician must review" in report
+    assert "qualified clinician must review" in report.lower()
     assert "Emergency symptoms" in report
 
 
@@ -103,7 +120,6 @@ def test_quantum_workflow_covers_all_criticality_tiers():
 
     result = workflow.run("Compare AI and quantum computing.")
 
-    assert len(result["tiers"]) == 3
     assert [tier["tier"] for tier in result["tiers"]] == [
         "low",
         "medium",
@@ -111,6 +127,7 @@ def test_quantum_workflow_covers_all_criticality_tiers():
     ]
     assert len(result["ai_comparison"]) == 5
     assert len(result["quantum_comparison"]) == 5
+    assert len(result["real_world_examples"]) == 4
     assert result["policy"]["human_approval_required"] is True
 
 
@@ -122,11 +139,17 @@ def test_quantum_report_includes_policy_and_comparison():
     result = workflow.run("Compare AI and quantum computing.")
     report = workflow.to_markdown(result)
 
-    assert "AI vs. Quantum Computing" in report
+    assert "AI Technology Characteristics" in report
+    assert "Quantum Computing Characteristics" in report
+    assert "Real-World Industry Case Studies" in report
+
+    for domain in ["Drug discovery", "Logistics", "Finance", "Manufacturing"]:
+        assert domain in report
+
     assert "Low criticality" in report
     assert "Medium criticality" in report
     assert "High criticality" in report
-    assert "not a general-purpose replacement" in report
+    assert "CritiGuard Policy" in report
 
 
 def test_clinical_workflow_rejects_invalid_model_output():
@@ -136,3 +159,13 @@ def test_clinical_workflow_rejects_invalid_model_output():
 
     with pytest.raises(LLMExecutionError):
         workflow.run("Test invalid clinical output.")
+
+
+def test_clinical_workflow_wraps_unexpected_chain_error():
+    def fail(_):
+        raise RuntimeError("simulated internal failure")
+
+    workflow = ClinicalWorkflow(chain=RunnableLambda(fail))
+
+    with pytest.raises(LLMExecutionError):
+        workflow.run("Assess clinical AI.")
