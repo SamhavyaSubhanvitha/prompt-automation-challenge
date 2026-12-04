@@ -1,4 +1,4 @@
-# CritiGuard AI
+﻿# CritiGuard AI
 
 **AI-powered automation assessment using Python, LangChain and Google Gemini.**
 
@@ -148,7 +148,7 @@ To check that the project is working correctly, run:
 python -m pytest -q
 ```
 
-The current test suite contains **31 tests**.
+The current test suite contains **41 tests** (40 offline tests and 1 live Gemini integration test).
 
 The tests cover:
 
@@ -182,49 +182,50 @@ The application also handles common API problems, including rate limits, service
 
 ```text
 critiguard-ai/
-│
-├── engine/
-│   ├── __init__.py
-│   ├── data_contracts.py
-│   ├── input_guard.py
-│   ├── gemini_gateway.py
-│   ├── failure_handlers.py
-│   ├── risk_policy.py
-│   └── workflow_manager.py
-│
-├── workflows/
-│   ├── __init__.py
-│   ├── commerce_flow.py
-│   ├── clinical_flow.py
-│   └── quantum_analysis_flow.py
-│
-├── reporting/
-│   ├── __init__.py
-│   ├── report_builder.py
-│   └── report_archive.py
-│
-├── quality_checks/
-│   ├── __init__.py
-│   ├── test_contracts.py
-│   ├── test_input_guard.py
-│   ├── test_policy.py
-│   ├── test_reporting.py
-│   ├── test_workflows.py
-│   ├── test_speed.py
-│   ├── test_gemini_gateway.py
-│   ├── test_critical_workflows.py
-│   └── test_error_handling.py
-│
-├── artifacts/
-├── run_critiguard.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+â”‚
+â”œâ”€â”€ engine/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ data_contracts.py
+â”‚   â”œâ”€â”€ input_guard.py
+â”‚   â”œâ”€â”€ gemini_gateway.py
+â”‚   â”œâ”€â”€ failure_handlers.py
+â”‚   â”œâ”€â”€ risk_policy.py
+â”‚   â””â”€â”€ workflow_manager.py
+â”‚
+â”œâ”€â”€ workflows/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ commerce_flow.py
+â”‚   â”œâ”€â”€ clinical_flow.py
+â”‚   â””â”€â”€ quantum_analysis_flow.py
+â”‚
+â”œâ”€â”€ reporting/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ report_builder.py
+â”‚   â””â”€â”€ report_archive.py
+â”‚
+â”œâ”€â”€ quality_checks/
+â”‚   â”œâ”€â”€ __init__.py
+â”‚   â”œâ”€â”€ test_contracts.py
+â”‚   â”œâ”€â”€ test_input_guard.py
+â”‚   â”œâ”€â”€ test_policy.py
+â”‚   â”œâ”€â”€ test_reporting.py
+â”‚   â”œâ”€â”€ test_workflows.py
+â”‚   â”œâ”€â”€ test_speed.py
+â”‚   â”œâ”€â”€ test_gemini_gateway.py
+â”‚   â”œâ”€â”€ test_critical_workflows.py
+â”‚   â””â”€â”€ test_error_handling.py
+â”‚
+â”œâ”€â”€ artifacts/
+â”œâ”€â”€ run_critiguard.py
+â”œâ”€â”€ requirements.txt
+â”œâ”€â”€ .env.example
+â”œâ”€â”€ .gitignore
+â””â”€â”€ README.md
 ```
 ## Current project validation
 
 - Three assessment workflows were successfully run during development.
 - Markdown and JSON reports were generated.
-- Automated test suite: **31 tests passed**.
+- Automated test suite: **41 tests passed**, including 1 live Gemini integration test.
 - Workflow tests use mocked responses to measure local execution overhead, not live Gemini API response time.
+
