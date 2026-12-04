@@ -228,4 +228,3 @@ critiguard-ai/
 - Markdown and JSON reports were generated.
 - Automated test suite: **41 tests passed**, including 1 live Gemini integration test.
 - Workflow tests use mocked responses to measure local execution overhead, not live Gemini API response time.
-
