@@ -60,7 +60,7 @@ def test_gateway_uses_configured_gemini_settings(monkeypatch):
     assert captured["google_api_key"] == "test-key"
     assert captured["temperature"] == 0.2
     assert captured["max_retries"] == 0
-    assert captured["timeout"] == 60
+    assert captured["timeout"] == 25
 
 
 def test_gateway_strips_api_key_whitespace(monkeypatch):

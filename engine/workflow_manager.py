@@ -1,10 +1,9 @@
-
-import logging
+﻿import logging
 from abc import ABC, abstractmethod
 
 from langchain_core.runnables import Runnable
 
-from engine.failure_handlers import LLMExecutionError
+from engine.failure_handlers import CritiGuardError, LLMExecutionError
 from engine.risk_policy import apply_risk_policy
 
 logger = logging.getLogger(__name__)
@@ -53,9 +52,11 @@ class WorkflowManager(ABC):
         """Construct a LangChain Expression Language pipeline."""
 
     def run(self, query: str):
-        chain = self.chain or self.build_chain()
-
         try:
+            # Build the chain inside the protected block so setup errors
+            # receive consistent handling.
+            chain = self.chain or self.build_chain()
+
             result = chain.invoke({"scenario": query})
 
             if not isinstance(result, self.output_model):
@@ -65,6 +66,10 @@ class WorkflowManager(ABC):
             payload["policy"] = apply_risk_policy(self.task_key, result)
 
             return payload
+
+        except CritiGuardError:
+            # Preserve expected application errors and their safe messages.
+            raise
 
         except Exception as exc:
             friendly_message = _friendly_api_error(exc)
@@ -79,8 +84,8 @@ class WorkflowManager(ABC):
                     f"{friendly_message}"
                 ) from exc
 
-            # Do not log raw exception messages: third-party errors may
-            # contain request details, credentials, or other sensitive data.
+            # Avoid logging raw exception details, which may contain
+            # request information or sensitive data.
             logger.error(
                 "Workflow '%s' failed. Exception type: %s",
                 self.task_key,
